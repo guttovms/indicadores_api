@@ -29,8 +29,17 @@ Django REST API to create, list, update and delete economic indicators (GDP, inf
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py runserver          # http://127.0.0.1:8000/api/indicadores/
+DJANGO_DEBUG=1 python manage.py runserver   # http://127.0.0.1:8000/api/indicadores/
 ```
+
+## Configuration
+
+| Variable | Required | Description |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | in production | Django secret key. The server refuses to start without it when `DJANGO_DEBUG` is not `1`. |
+| `DJANGO_DEBUG` | no | Set to `1` for local development (debug pages, built-in dev key). Off by default. |
+
+Generate a key with `python -c "from django.core.management.utils import get_random_secret_key as k; print(k())"`.
 
 Frontend:
 
